@@ -3,270 +3,309 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Yiyang's personal site about computer networks, distributed data and machine learning.">
-  <meta name="theme-color" content="#f5efe5">
+  <meta name="description" content="Yiyang's personal page about computer networks, distributed data and machine learning.">
+  <meta name="theme-color" content="#f9f3df">
   <title>Yiyang · Networks &amp; Data</title>
   <link rel="icon" href="data:,">
   <style>
     :root {
       color-scheme: light;
-      --paper: #f5efe5;
-      --white: #fbf8f1;
-      --ink: #182822;
-      --muted: #4e5d53;
-      --forest: #162b23;
-      --line: #cfcabe;
-      --accent: #edb56b;
-      --serif: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
-      --sans: "Trebuchet MS", "Segoe UI", sans-serif;
+      --paper: #f9f3df;
+      --cream: #fffaf0;
+      --ink: #211b27;
+      --soft-ink: #4b414f;
+      --lavender: #c1abfc;
+      --yellow: #ffe368;
+      --line: 3px solid var(--ink);
+      --display: Impact, Haettenschweiler, "Arial Narrow Bold", "Trebuchet MS", sans-serif;
+      --body: "Trebuchet MS", Verdana, sans-serif;
       --mono: Consolas, "Liberation Mono", monospace;
+      --measure: 75rem;
     }
+
     *, *::before, *::after { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
       margin: 0;
       color: var(--ink);
-      background: var(--paper);
-      font: 1rem/1.6 var(--sans);
+      background: radial-gradient(#27163317 .85px, transparent 1px) 0 0 / 12px 12px, var(--paper);
+      font: 1rem/1.55 var(--body);
     }
-    a { color: inherit; text-underline-offset: .22em; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible, button:focus-visible { outline: 2px solid #a5551e; outline-offset: 4px; }
-    .wrap { max-width: 74rem; width: calc(100% - 4rem); margin-inline: auto; }
-    .masthead, .foot {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      padding-block: 1.25rem;
+    a { color: inherit; }
+    button { font: inherit; }
+    img { display: block; width: 100%; }
+    p, h1, h2, h3, figure { margin: 0; }
+    [hidden] { display: none !important; }
+    :where(a, button):focus-visible { outline: 3px dashed var(--ink); outline-offset: 5px; }
+    :where(section[id], main[id]) { scroll-margin-top: 1.25rem; }
+    .wrap { width: min(var(--measure), calc(100% - 5rem)); margin-inline: auto; }
+    .skip {
+      position: absolute; z-index: 3; top: .65rem; left: .65rem;
+      padding: .6rem 1rem; background: var(--yellow); border: var(--line);
+      transform: translateY(-160%);
     }
-    .masthead { border-bottom: 1px solid var(--line); }
+    .skip:focus { transform: none; }
+
+    .masthead {
+      min-height: 4.8rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      border-bottom: var(--line);
+    }
+    .wordmark, .nav-link { text-decoration: none; }
     .wordmark {
-      display: inline-flex;
-      align-items: center;
-      gap: .7rem;
-      font: 700 1.28rem/1 var(--serif);
-      text-decoration: none;
+      display: inline-flex; align-items: center; gap: .75rem;
+      font: 1.75rem/1 var(--display); letter-spacing: .035em; text-transform: uppercase;
     }
     .mark {
-      display: grid;
-      place-items: center;
-      width: 2.15rem;
-      height: 2.15rem;
-      background: var(--forest);
-      color: var(--paper);
-      font: 700 .8rem/1 var(--mono);
+      display: grid; place-items: center; width: 2.25rem; aspect-ratio: 1;
+      border: 2px solid var(--ink); background: var(--lavender);
+      box-shadow: 2px 2px var(--ink); transform: rotate(-7deg);
+      font-size: 1.4rem; letter-spacing: 0;
     }
-    .masthead nav { display: flex; flex-wrap: wrap; gap: .55rem 1.3rem; font-size: .9rem; }
-    .masthead nav a { text-decoration: none; }
-    .masthead nav a:hover { text-decoration: underline; }
+    .masthead nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: .5rem 1.7rem; }
+    .nav-link { font-size: .9rem; font-weight: 700; white-space: nowrap; }
+    .nav-link:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .nav-github { padding: .36rem .65rem; border: 2px solid var(--ink); background: var(--cream); }
+
     .hero {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-      align-items: center;
-      gap: clamp(2rem, 5vw, 5rem);
-      padding-block: clamp(3rem, 8vw, 7.25rem);
+      display: grid; grid-template-columns: .91fr 1.09fr; align-items: center;
+      gap: clamp(1.75rem, 4.6vw, 4rem);
+      padding-block: clamp(2.4rem, 5.4vw, 4.35rem) clamp(2.65rem, 5.4vw, 4.6rem);
     }
-    .label {
-      color: var(--muted);
-      font: .85rem/1.5 var(--mono);
-      letter-spacing: .08em;
+    .eyebrow {
+      display: inline-block; margin-bottom: 1rem; padding: .18rem .52rem;
+      border: 2px solid var(--ink); background: var(--yellow); box-shadow: 2px 2px var(--ink);
+      font: 700 .76rem/1.55 var(--mono); letter-spacing: .035em; text-transform: uppercase;
+      transform: rotate(-2deg);
+    }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; }
+    h1 {
+      font-size: clamp(3.7rem, 8.25vw, 7rem); line-height: .9; letter-spacing: -.018em;
       text-transform: uppercase;
     }
-    h1, h2, h3, p, figure { margin: 0; }
-    h1, h2, h3 { font-family: var(--serif); }
-    h1 {
-      max-width: 12ch;
-      margin-block: .55rem 1rem;
-      font-size: clamp(3.4rem, 8.5vw, 7.1rem);
-      font-weight: 600;
-      letter-spacing: -.07em;
-      line-height: .91;
+    h1 span {
+      display: block; padding-bottom: .04em; color: var(--lavender);
+      -webkit-text-stroke: 2px var(--ink);
+      paint-order: stroke fill; text-shadow: .044em .051em var(--ink);
     }
-    h1 em { color: #3b624f; font-weight: 600; }
-    .intro { max-width: 32rem; color: var(--muted); font-size: clamp(1rem, 2.4vw, 1.2rem); }
-    .hero-link { display: inline-block; margin-top: 1.25rem; font-weight: 700; }
+    .intro { max-width: 31rem; margin-top: 1.34rem; color: var(--soft-ink); font-size: clamp(1rem, 1.6vw, 1.15rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .85rem 1.2rem; margin-top: 1.52rem; }
+    .action {
+      display: inline-flex; align-items: center; justify-content: center; gap: .68rem;
+      min-height: 2.85rem; padding: .5rem .8rem; border: var(--line); background: var(--yellow);
+      box-shadow: 3px 3px var(--ink); color: var(--ink); text-decoration: none; font-weight: 700;
+      transition: transform .16s ease, box-shadow .16s ease;
+    }
+    .action:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px var(--ink); }
+    .action:active { transform: translate(2px, 2px); box-shadow: 1px 1px var(--ink); }
+    .secondary { min-height: 2rem; font-size: .92rem; font-weight: 700; text-underline-offset: 4px; }
+    .comic-frame {
+      position: relative; isolation: isolate; width: 100%; aspect-ratio: 1.42;
+      border: 4px solid var(--ink); background: var(--lavender); box-shadow: 7px 7px var(--ink);
+    }
+    .comic-frame img { height: 100%; object-fit: cover; object-position: center 47%; }
+    .burst {
+      position: absolute; width: clamp(2.3rem, 5vw, 4.6rem); aspect-ratio: 1;
+      top: -.8rem; right: -.85rem; background: var(--ink); transform: rotate(11deg);
+      clip-path: polygon(50% 0, 61% 34%, 100% 35%, 71% 58%, 83% 100%, 50% 76%, 17% 100%, 29% 58%, 0 35%, 39% 34%);
+    }
+    .burst::before {
+      content: ""; position: absolute; inset: 11%; background: var(--yellow); clip-path: inherit;
+    }
+
+    .request {
+      display: grid; grid-template-columns: minmax(13rem, .82fr) minmax(0, 1.48fr);
+      gap: clamp(1.4rem, 4vw, 3.3rem); align-items: start;
+      padding: clamp(1rem, 3vw, 2.2rem); border: var(--line); box-shadow: 6px 6px var(--ink);
+      background: radial-gradient(#35284a22 1px, transparent 1.2px) 0 0 / 8px 8px, var(--lavender);
+    }
+    h2 { font-size: clamp(2rem, 4.2vw, 3.65rem); line-height: .97; letter-spacing: -.014em; text-transform: uppercase; }
+    .request-intro p { margin-top: .6rem; max-width: 27ch; font-weight: 700; }
     .trace {
-      overflow: hidden;
-      padding: clamp(1.2rem, 3vw, 2rem);
-      color: var(--white);
-      background-color: var(--forest);
-      background-image:
-        linear-gradient(#e6edd110 1px, transparent 1px),
-        linear-gradient(90deg, #e6edd110 1px, transparent 1px);
-      background-size: 1.35rem 1.35rem;
-      border: 1px solid #284035;
-      box-shadow: .55rem .55rem 0 #d8d0bc;
+      min-width: 0; padding: clamp(.78rem, 2.05vw, 1.4rem);
+      border: var(--line); background: var(--cream);
     }
-    .trace figcaption {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: .5rem 1rem;
-      padding-bottom: .85rem;
-      border-bottom: 1px solid #e5f4db50;
-    }
-    .trace figcaption strong { font: 600 1.4rem/1.2 var(--serif); }
-    .trace figcaption small { color: #e4ccb0; font: .85rem/1.4 var(--mono); }
     .route {
-      position: relative;
-      display: flex;
-      justify-content: space-between;
-      margin-block: 1.7rem 1.45rem;
-      padding: 0;
-      list-style: none;
-    }
-    .route::before {
-      content: "";
-      position: absolute;
-      top: .47rem;
-      right: 10%;
-      left: 10%;
-      border-top: 1px solid #e5f4db75;
+      display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .25rem;
+      margin: 0; padding: 0; list-style: none;
     }
     .route li {
-      position: relative;
-      display: grid;
-      justify-items: center;
-      width: 22%;
-      color: #c6d2c6;
-      text-align: center;
-      font: .76rem/1.35 var(--mono);
+      position: relative; display: flex; flex-direction: column; align-items: center; gap: .45rem;
+      text-align: center; font: 700 clamp(.67rem, 1.3vw, .85rem)/1.2 var(--mono);
     }
     .route li::before {
-      content: "";
-      width: 1rem;
-      height: 1rem;
-      margin-bottom: .55rem;
-      border: 1px solid #b1c3b4;
-      border-radius: 50%;
-      background: var(--forest);
-      transition: background-color 160ms, box-shadow 160ms;
+      position: relative; z-index: 1; content: ""; width: 1.03rem; aspect-ratio: 1;
+      border: 2px solid var(--ink); border-radius: 50%; background: var(--cream);
     }
-    .trace[data-step="dns"] .route li:nth-child(2)::before,
-    .trace[data-step="tcp"] .route li:nth-child(3)::before,
-    .trace[data-step="https"] .route li:nth-child(4)::before {
-      background: var(--accent);
-      border-color: var(--accent);
-      box-shadow: 0 0 0 4px #edb56b38;
+    .route li:not(:last-child)::after {
+      content: ""; position: absolute; left: 50%; top: .46rem; width: calc(100% + .3rem);
+      border-top: 2px solid var(--ink);
     }
-    .steps { display: flex; flex-wrap: wrap; gap: .45rem; }
+    .route li[aria-current]::before { background: var(--yellow); box-shadow: 0 0 0 3px var(--lavender); }
+    .steps { display: flex; flex-wrap: wrap; gap: .52rem; margin-block: .95rem .7rem; }
     .steps button {
-      appearance: none;
-      min-height: 2.35rem;
-      padding: .3rem .65rem;
-      border: 1px solid #95aa9b;
-      color: var(--white);
-      background: var(--forest);
-      font: .8rem/1.2 var(--mono);
-      cursor: pointer;
+      min-height: 2.35rem; padding: .3rem .65rem;
+      border: 2px solid var(--ink); color: var(--ink); background: var(--cream); cursor: pointer;
+      font: 700 .85rem/1 var(--mono);
     }
-    .steps button[aria-pressed="true"] {
-      border-color: var(--accent);
-      color: var(--forest);
-      background: var(--accent);
+    .steps button:hover { background: #eee4ff; }
+    .steps button[aria-pressed="true"] { background: var(--yellow); box-shadow: 2px 2px var(--ink); }
+    .details { min-height: 2.65rem; font-size: .94rem; line-height: 1.44; }
+    .details p + p { margin-top: .44rem; }
+
+    .work { padding-block: clamp(3.4rem, 6vw, 5rem) clamp(2.4rem, 5vw, 3.8rem); }
+    .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.1rem; margin-top: 1.3rem; }
+    .topic {
+      --panel: #faf2ff;
+      min-width: 0; padding: 1.05rem 1rem 1.08rem;
+      border: var(--line); box-shadow: 4px 4px var(--ink);
+      background: radial-gradient(#35284a26 1px, transparent 1.5px) right top / 7px 7px no-repeat, var(--panel);
     }
-    .steps button:hover { border-color: var(--accent); }
-    .steps button:focus-visible { outline-color: var(--accent); }
-    .explanation { min-height: 4.8em; margin-top: .8rem; color: #dce8da; font-size: .96rem; }
-    .work { padding-block: 2rem 3.5rem; border-top: 1px solid var(--line); }
-    .work h2 { margin-bottom: 1.3rem; font-size: clamp(2rem, 4vw, 3.05rem); line-height: 1.2; }
-    .topics {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      border: 1px solid var(--line);
-      background: var(--white);
+    .topic:nth-child(2) { --panel: #ffed9c; }
+    .topic:nth-child(3) { --panel: #e1d7ff; }
+    .topic h3 { font-size: clamp(1.28rem, 2.4vw, 1.76rem); line-height: 1.05; text-transform: uppercase; }
+    .topic p { margin-top: .5rem; color: var(--soft-ink); }
+    .foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem;
+      padding-block: .95rem 1.35rem; border-top: var(--line);
+      font: 700 .84rem/1.5 var(--mono);
     }
-    .topics article { padding: clamp(1.05rem, 2.6vw, 1.65rem); }
-    .topics article + article { border-left: 1px solid var(--line); }
-    .topics h3 { margin-bottom: .45rem; font-size: 1.35rem; line-height: 1.2; }
-    .topics p { color: var(--muted); }
-    .foot { border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; }
-    @media (max-width: 48rem) {
-      .wrap { width: calc(100% - 2.5rem); }
-      .hero { grid-template-columns: 1fr; }
-      .trace { max-width: 32rem; width: calc(100% - .55rem); }
+    .foot a { text-underline-offset: 3px; }
+
+    @media (max-width: 950px) {
+      .wrap { width: calc(100% - 3.3rem); }
+      .masthead nav { column-gap: 1rem; }
+      h1 { font-size: clamp(3.15rem, 9vw, 5.6rem); }
     }
-    @media (max-width: 38rem) {
-      .topics { grid-template-columns: 1fr; }
-      .topics article + article { border-left: 0; border-top: 1px solid var(--line); }
+    @media (max-width: 720px) {
+      .wrap { width: calc(100% - 2.3rem); }
+      .hero { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+      h1 { font-size: clamp(3.6rem, 11.9vw, 5.8rem); }
+      .comic-frame { width: calc(100% - 5px); }
+      .request { grid-template-columns: minmax(0, 1fr); }
+      .request-intro p { max-width: none; }
+      .topics { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 390px) {
+      .wrap { width: calc(100% - 1.8rem); }
+      .masthead { gap: .45rem; }
+      .wordmark { gap: .38rem; font-size: 1.45rem; }
+      .mark { width: 1.8rem; font-size: 1.1rem; }
+      .masthead nav { gap: .35rem .55rem; }
+      .nav-link { font-size: .77rem; }
+      .nav-github { padding: .23rem .36rem; }
+      .route li { font-size: .63rem; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto; transition: none !important; }
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
     }
   </style>
 </head>
 <body id="top">
+  <a class="skip" href="#main">Skip to content</a>
   <header class="wrap masthead">
     <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">Y</span>Yiyang</a>
     <nav aria-label="Main">
-      <a href="#work">My interests</a>
-      <a href="https://github.com/Yiyang556">GitHub</a>
+      <a class="nav-link" href="#work">My interests</a>
+      <a class="nav-link nav-github" href="https://github.com/Yiyang556">GitHub <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
-  <main class="wrap">
-    <section class="hero" aria-label="Introduction">
+
+  <main class="wrap" id="main">
+    <section class="hero" aria-labelledby="intro-title">
       <div>
-        <p class="label">Networks &amp; data systems</p>
-        <h1>Hi, I’m <em>Yiyang.</em></h1>
-        <p class="intro">I’m learning how data moves across networks and how distributed systems process it. This page brings together a few topics I’ve explored in my computing coursework.</p>
-        <a class="hero-link" href="#work">Explore my interests</a>
-      </div>
-      <figure class="trace" data-step="dns">
-        <figcaption><strong>Follow a web request</strong><small>One possible path</small></figcaption>
-        <ol class="route" aria-label="Example request path">
-          <li>Browser</li><li>DNS lookup</li><li>Connection</li><li>Web server</li>
-        </ol>
-        <div class="steps" role="group" aria-label="Request stages">
-          <button type="button" data-stage="dns" aria-pressed="true">DNS</button>
-          <button type="button" data-stage="tcp" aria-pressed="false">TCP</button>
-          <button type="button" data-stage="https" aria-pressed="false">HTTPS</button>
+        <p class="eyebrow">Networks &amp; data systems</p>
+        <h1 id="intro-title">Hi, I’m <span>Yiyang.</span></h1>
+        <p class="intro">I’m learning how data moves across networks and how distributed systems process it. These are a few things I’ve explored in my computing coursework.</p>
+        <div class="hero-actions">
+          <a class="action" href="#work">Explore my interests <span aria-hidden="true">↘</span></a>
+          <a class="secondary" href="#request">Follow a web request</a>
         </div>
-        <p class="explanation" id="stage-detail" aria-live="polite">DNS resolves the hostname to an IP address the browser can connect to.</p>
+      </div>
+      <figure class="comic-frame">
+        <img src="network-manga.webp" width="1280" height="853" alt="Manga illustration of a young man at a laptop with network signals streaking across a city." fetchpriority="high">
+        <span class="burst" aria-hidden="true"></span>
       </figure>
     </section>
+
+    <section class="request" id="request" aria-labelledby="request-title">
+      <div class="request-intro">
+        <h2 id="request-title">Follow a<br>web request</h2>
+        <p>One possible route from entering a domain to loading a page.</p>
+      </div>
+      <div class="trace">
+        <ol class="route" aria-label="Example request path">
+          <li>Browser</li>
+          <li data-point="dns">DNS lookup</li>
+          <li data-point="tcp">Connection</li>
+          <li data-point="https">Web server</li>
+        </ol>
+        <div class="steps" role="group" aria-label="Request stages" hidden>
+          <button type="button" data-stage="dns" aria-pressed="true" aria-controls="stage-detail">DNS</button>
+          <button type="button" data-stage="tcp" aria-pressed="false" aria-controls="stage-detail">TCP</button>
+          <button type="button" data-stage="https" aria-pressed="false" aria-controls="stage-detail">HTTPS</button>
+        </div>
+        <div class="details" id="stage-detail" aria-live="polite">
+          <p data-detail="dns">DNS resolves the hostname to an IP address the browser can connect to.</p>
+          <p data-detail="tcp">For HTTP/1.1 and HTTP/2, a TCP handshake establishes a connection to the server.</p>
+          <p data-detail="https">The browser sends an HTTP request over TLS. The server returns the page over the encrypted connection.</p>
+        </div>
+      </div>
+    </section>
+
     <section class="work" id="work" aria-labelledby="work-title">
       <h2 id="work-title">What I’m working on</h2>
       <div class="topics">
-        <article>
+        <article class="topic">
           <h3>Computer networks</h3>
           <p>Streaming the same video over TCP and UDP to see how each protocol delivers data.</p>
         </article>
-        <article>
+        <article class="topic">
           <h3>Distributed data</h3>
           <p>Counting words with MapReduce and Spark, then checking that both produce the same totals.</p>
         </article>
-        <article>
+        <article class="topic">
           <h3>Machine learning</h3>
-          <p>Training a Spark model and evaluating its predictions against a simple baseline.</p>
+          <p>Training a Spark model and evaluating its predictions against a training-mean baseline.</p>
         </article>
       </div>
     </section>
   </main>
+
   <footer class="wrap foot">
     <span>Yiyang · Personal site</span>
-    <a href="https://github.com/Yiyang556/yiyang556.github.io">Site source</a>
+    <a href="https://github.com/Yiyang556/yiyang556.github.io">Site source <span aria-hidden="true">↗</span></a>
   </footer>
   <script>
-    const stages = {
-      dns: "DNS resolves the hostname to an IP address the browser can connect to.",
-      tcp: "With HTTP/1.1 or HTTP/2, a TCP handshake establishes the connection to the server.",
-      https: "The browser requests the page over a TLS-encrypted connection, and the server responds with HTML."
-    };
     const trace = document.querySelector(".trace");
-    const detail = document.querySelector("#stage-detail");
-    const controls = [...trace.querySelectorAll("button[data-stage]")];
+    const controls = trace.querySelector(".steps");
+    const buttons = [...controls.querySelectorAll("[data-stage]")];
+    const details = [...trace.querySelectorAll("[data-detail]")];
+    const points = [...trace.querySelectorAll("[data-point]")];
 
-    for (const control of controls) {
-      control.addEventListener("click", () => {
-        trace.dataset.step = control.dataset.stage;
-        detail.textContent = stages[control.dataset.stage];
-        for (const button of controls) {
-          button.setAttribute("aria-pressed", String(button === control));
+    // Present the same active stage in the route, the controls and the explanation.
+    function selectStage(stage) {
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button.dataset.stage === stage));
+      }
+      for (const detail of details) {
+        detail.hidden = detail.dataset.detail !== stage;
+      }
+      for (const point of points) {
+        if (point.dataset.point === stage) {
+          point.setAttribute("aria-current", "step");
+        } else {
+          point.removeAttribute("aria-current");
         }
-      });
+      }
     }
+
+    for (const button of buttons) {
+      button.addEventListener("click", () => selectStage(button.dataset.stage));
+    }
+
+    selectStage("dns");
+    controls.hidden = false;
   </script>
 </body>
 </html>
